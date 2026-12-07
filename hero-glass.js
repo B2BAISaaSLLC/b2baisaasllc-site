@@ -17,7 +17,7 @@
     'ka-GE': ['ტექნოლოგია.', 'პროგრესი.', 'თავსებადობა.'],
     'hy-AM': ['Տեխնոլոգիա։', 'Առաջընթաց։', 'Համատեղելիություն։']
   };
-  const terms = termSets[document.documentElement.lang] || termSets['ru-RU'];
+  const terms = termSets[document.documentElement.lang] || (document.documentElement.lang.startsWith('en-') ? termSets['en-US'] : termSets['ru-RU']);
   let termBag = [];
   let currentTerm = title.textContent.trim();
 
