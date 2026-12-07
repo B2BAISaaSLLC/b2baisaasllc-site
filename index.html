@@ -3,11 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=./en-US/">
+  <meta name="theme-color" content="#050505">
   <link rel="canonical" href="./en-US/">
   <title>B2B AI SaaS LLC</title>
+  <style>html { background: #050505; color: #fff; color-scheme: dark; }</style>
+  <script>
+    (() => {
+      const supported = [
+        "ab", "ba", "be-BY", "de-DE", "en-AU", "en-CA", "en-GB",
+        "en-GH", "en-HK", "en-IE", "en-IN", "en-KE", "en-MY", "en-NG",
+        "en-NZ", "en-PH", "en-PK", "en-SG", "en-US", "en-ZA", "es-ES",
+        "et-EE", "eu-ES", "grc", "hy-AM", "is-IS", "ka-GE", "la",
+        "nb-NO", "orv", "pl-PL", "ru-RU", "sah", "sr-Latn", "sr-RS",
+        "sv-SE", "tt-RU", "uz-UZ", "zh-TW",
+      ];
+      const exact = new Map(supported.map(locale => [locale.toLowerCase(), locale]));
+      const defaults = {
+        ab: 'ab', ba: 'ba', be: 'be-BY', de: 'de-DE', en: 'en-US',
+        es: 'es-ES', et: 'et-EE', eu: 'eu-ES', grc: 'grc', hy: 'hy-AM',
+        is: 'is-IS', ka: 'ka-GE', la: 'la', nb: 'nb-NO', no: 'nb-NO',
+        orv: 'orv', pl: 'pl-PL', ru: 'ru-RU', sah: 'sah', sr: 'sr-RS',
+        sv: 'sv-SE', tt: 'tt-RU', uz: 'uz-UZ'
+      };
+
+      function matchLocale(preference) {
+        const tag = preference.toLowerCase().replace(/_/g, '-');
+        if (exact.has(tag)) return exact.get(tag);
+        const [language, ...qualifiers] = tag.split('-');
+        if (language === 'sr' && qualifiers.includes('latn')) return 'sr-Latn';
+        if (language === 'zh' && !qualifiers.includes('hans') &&
+            qualifiers.some(part => ['hant', 'tw', 'hk', 'mo'].includes(part))) return 'zh-TW';
+        return Object.hasOwn(defaults, language) ? defaults[language] : undefined;
+      }
+
+      const preferences = [...(navigator.languages || []), navigator.language].filter(Boolean);
+      const locale = preferences.map(matchLocale).find(Boolean) || 'en-US';
+      const target = new URL('./' + locale + '/', window.location.href);
+      target.search = window.location.search;
+      target.hash = window.location.hash;
+      window.location.replace(target.href);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=./en-US/"></noscript>
 </head>
-<body style="background:#050505;color:#fff;font:16px sans-serif">
-  <p><a href="./en-US/">B2B AI SaaS LLC</a></p>
-</body>
+<body></body>
 </html>

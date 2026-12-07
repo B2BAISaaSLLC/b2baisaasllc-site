@@ -312,3 +312,107 @@ h1,h2,h3{overflow-wrap:anywhere}
 @media (min-width: 1001px) {
   .footer-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Shared header dimensions keep the brand in the same position between pages. */
+:root {
+  --header-gutter: max(5vw, 36px);
+}
+.topbar,
+.resource-header {
+  box-sizing: border-box;
+  height: var(--topbar-height);
+  padding: 0 var(--header-gutter);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: rgba(6,6,6,.82);
+}
+.resource-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(18px);
+}
+.wordmark,
+.resource-header > a:first-child {
+  min-height: 44px;
+}
+.resource-header > a:first-child img {
+  width: 30px;
+  height: 36px;
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  :root { --header-gutter: 28px; }
+}
+@media (max-width: 640px) {
+  :root { --header-gutter: 20px; }
+}
+
+.contact-actions {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  width: min(100%, 490px);
+}
+.contact-action {
+  display: flex;
+  min-height: 70px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid #676767;
+  color: #f5f5f5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-action--primary {
+  background: #f4f4f4;
+  border-color: #f4f4f4;
+  color: #0c0c0c;
+}
+.contact-action strong {
+  font-size: 15px;
+}
+.contact-action span {
+  font-size: 12px;
+}
+.contact-action:hover {
+  border-color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-action:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.article-hero .contact-action {
+  text-decoration: none;
+}
+.contact-community {
+  margin-top: 40px;
+}
+.contact-community h3 {
+  font-size: 15px;
+}
+.contact-community a span,
+.footer-group > a[href="https://t.me/b2baisaasllc"] span {
+  display: block;
+  font-size: 12px;
+}
+.legal-sections {
+  max-width: 75ch;
+  margin: 0 0 64px;
+}
+.legal-sections section {
+  border-top: 1px solid #373737;
+  padding: 24px 0;
+}
+.legal-sections h2 {
+  margin: 0 0 12px;
+  font-size: clamp(20px, 3vw, 28px);
+}
+.legal-sections p {
+  margin: 0;
+  line-height: 1.65;
+  color: #ccc;
+}
