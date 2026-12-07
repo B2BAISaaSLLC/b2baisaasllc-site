@@ -277,3 +277,38 @@ h1,h2,h3{overflow-wrap:anywhere}
 .hero h1.hero__title-overlay{width:max-content;max-width:none;white-space:nowrap;overflow-wrap:normal}
 .hero-title__glyph{display:inline-block!important}
 .article-footer>nav a{display:inline-flex;align-items:center;gap:8px}
+
+.footer-language-strip {
+  border-top: 1px solid #444;
+  padding: clamp(24px, 5vw, 52px) 0;
+}
+.footer-language-strip :is(h2,h3) {
+  font-size: 15px;
+  margin: 0 0 18px;
+}
+.footer-language-strip > div {
+  display: grid;
+  gap: 12px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+}
+.footer-language-strip a,
+.resource-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.footer-language-strip a {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.footer-language-strip .locale__flag,
+.resource-header .locale__flag {
+  flex: none;
+}
+.footer-language-strip a:hover {
+  text-decoration: underline;
+}
+@media (min-width: 1001px) {
+  .footer-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
