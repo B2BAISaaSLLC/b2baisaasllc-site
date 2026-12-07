@@ -11,6 +11,12 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   const termSets = {
+    "la": ["Technologia.", "Progressus.", "Concordia."],
+    "grc": ["Τέχνη.", "Πρόοδος.", "Ἁρμονία."],
+    "orv": ["Мастерꙑни.", "Преуспѣниѥ.", "Съгласиѥ."],
+    "ab": ["Атехнологиа.", "Аҿиара.", "Аимадара."],
+    "sah": ["Технологиялар.", "Сайдыы.", "Сөп түбэһии."],
+    "ba": ["Технологиялар.", "Алға китеш.", "Ярашыусанлыҡ."],
     'es-ES': ['Tecnología.', 'Progreso.', 'Compatibilidad.'],
     'de-DE': ['Technologie.', 'Fortschritt.', 'Kompatibilität.'],
     'sr-RS': ["Технологија.", "Напредак.", "Компатибилност."],
