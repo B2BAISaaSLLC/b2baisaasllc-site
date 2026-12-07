@@ -25,6 +25,15 @@
     layer.style.setProperty('--arrival-delay', `${index * 50}ms`);
   });
 
+  function fitTitle() {
+    title.style.removeProperty('font-size');
+    const availableWidth = Math.max(1, hero.clientWidth - 40);
+    if (title.scrollWidth > availableWidth) {
+      const currentSize = parseFloat(getComputedStyle(title).fontSize);
+      title.style.fontSize = (currentSize * availableWidth / title.scrollWidth * 0.96) + 'px';
+    }
+  }
+
   function setTerm(term, animate = true) {
     currentTerm = term;
     title.setAttribute('aria-label', term);
@@ -38,6 +47,7 @@
       fragment.append(span);
     });
     title.replaceChildren(fragment);
+    fitTitle();
     if (animate && !reduced) {
       void title.offsetWidth;
       title.classList.add('hero-title--entering');
@@ -82,7 +92,11 @@
       setTerm(currentTerm, true);
     }, 570);
   }
-  addEventListener('resize', updateParallax, { passive: true });
+  addEventListener('resize', () => {
+    fitTitle();
+    updateParallax();
+  }, { passive: true });
+  document.fonts?.ready.then(fitTitle);
   addEventListener('scroll', updateParallax, { passive: true });
   document.addEventListener('pointermove', event => {
     if (reduced) return;

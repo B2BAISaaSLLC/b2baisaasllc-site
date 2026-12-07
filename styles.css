@@ -272,3 +272,7 @@ h1,h2,h3{overflow-wrap:anywhere}
 .locale__panel{max-height:min(65vh,460px);overflow-y:auto}
 .footer-languages a{min-width:0;overflow-wrap:anywhere}
 .footer-group a[href^="mailto:"]{display:flex;flex-direction:column;gap:3px}.footer-group a[href^="mailto:"] small{color:#aaa;font-size:11px;overflow-wrap:anywhere}
+
+/* Keep the animated hero title on one line across viewport widths. */
+.hero h1.hero__title-overlay{width:max-content;max-width:none;white-space:nowrap;overflow-wrap:normal}
+.hero-title__glyph{display:inline-block!important}
